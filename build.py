@@ -42,8 +42,9 @@ def places():
     for r in L:
         if r['LV'] == 2:
             sido = top[r['UPPER_CODE']]; sd = short.get(sido, sido[:2]); n = r['WQMN_NM']
-            c = [x for x in by[n] if x.split()[0][:2] == sd[:2]]
-            out[r['CODE']] = n, sd, c[0].split(' ', 1)[1] if len(c) == 1 and ' ' in c[0] else ''
+            c = [x for x in by[n] if x.split()[0] in ({'전남', '광주'} if sd == '전남광주' else {sd})]
+            q = c[0].split(' ', 1) if len(c) == 1 else [sd]
+            out[r['CODE']] = n, q[0], q[1] if len(q) > 1 else ''
     return out
 
 
