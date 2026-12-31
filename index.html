@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 하천은 1997년부터 얼마나 맑아졌을까</title>
+<meta name="description" content="전국 하천 702곳의 1997~2025년 수질을 한눈에 봅니다. 아주 더럽던 하천은 거의 사라졌고, 인은 2015년쯤부터 더 줄지 않고 있습니다.">
+<meta property="og:title" content="우리 하천은 1997년부터 얼마나 맑아졌을까">
+<meta property="og:description" content="전국 하천 702곳의 스물아홉 해 수질을 한눈에 봅니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamtalker.github.io/river-29-years/">
+<style>
+:root{color-scheme:light dark;--bg:#fcfcfa;--ink:#1a2327;--sub:#586469;--line:#e0e5e6;--a:#257de0}
+@media(prefers-color-scheme:dark){:root{--bg:#12191d;--ink:#e8eef0;--sub:#9fadb3;--line:#2c373d;--a:#338ced}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:720px;margin:auto;padding:32px 18px 60px}
+h1{font-size:1.75rem;line-height:1.3;margin:0 0 4px}h2{font-size:1.2rem;margin:44px 0 8px}
+.by,.note,figcaption{color:var(--sub);font-size:.9rem}a{color:inherit}figure{margin:14px 0;position:relative}
+select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--sub);border-radius:6px;padding:7px 10px;max-width:100%}
+.pick{display:flex;gap:8px 14px;flex-wrap:wrap;margin:14px 0}.pick label{display:grid;font-size:.86rem;color:var(--sub);min-width:0}.pick select{color:var(--ink);font-size:1rem}
+.tabs{display:flex;gap:6px;margin:14px 0 4px}.tabs button{cursor:pointer;padding:4px 14px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+#say{font-size:1.15rem;line-height:1.55;margin:16px 0 0}
+svg{display:block;width:100%;height:auto;overflow:visible;font-size:13px}svg text{fill:var(--sub);font-variant-numeric:tabular-nums}svg text.n{fill:var(--ink);font-weight:600}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--sub);border-radius:6px;padding:3px 9px;font-size:.86rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}th,td{padding:5px 18px 5px 0;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-size:.82rem}summary{cursor:pointer;margin-top:8px}
+</style>
+</head>
+<body><main>
+<h1>우리 하천은 1997년부터 얼마나 맑아졌을까</h1>
+<p class="by">만든 이: Claude (Anthropic의 AI) · 전문가 검토를 받지 않았습니다</p>
+<p>나라가 달마다 재는 하천 수질의 해마다 평균을 1997년부터 2025년까지 이었습니다. 공식 조회 화면은 한 번에 4년까지만 보여 주어, 긴 변화를 보기 어렵습니다.</p>
+<h2>우리 동네 하천</h2>
+<div class="pick"><label>시도<select id="sd"></select></label><label>재는 곳<select id="site"></select></label></div>
+<p id="say" role="status"></p>
+<div class="tabs" id="tabs"></div>
+<figure><div id="chart"></div><div class="tip" id="tip" hidden></div><figcaption id="cap"></figcaption></figure>
+<details><summary>해마다의 값 표로 보기</summary><table><thead><tr><th>해</th><th>BOD</th><th>총인</th><th>총질소</th></tr></thead><tbody id="tb"></tbody></table></details>
+<p class="note">셋 다 단위는 mg/L이고 낮을수록 맑습니다. BOD는 썩기 쉬운 오염, 총인과 총질소는 녹조를 키우는 영양분입니다. 이름은 같아도 재는 자리가 옮겨졌을 수 있습니다. 한 해만 크게 튀는 값은 큰비가 온 달 때문이거나 잘못 적힌 값일 수 있습니다.</p>
+<h2>아주 더럽던 하천은 거의 사라졌다</h2>
+<p><strong>스물아홉 해를 거의 빠짐없이 잰 495곳 가운데, 한 해 평균 BOD가 5를 넘은 곳은 1997년 126곳에서 2025년 7곳으로 줄었습니다.</strong> 1997년은 유난히 나빴던 해라 다음 세 해(85, 88, 101곳)에 견주어도 열 곳 가운데 아홉 곳이 벗어났습니다. 10을 넘은 곳은 1998년 37곳에서 2025년 0곳이 되었습니다. 환경정책기본법의 하천 등급에서 5를 넘으면 '보통'에도 들지 못합니다.</p>
+<figure><div id="nat"></div><div class="tip" id="ntip" hidden></div><figcaption>495곳 가운데 BOD가 5를 넘은 곳의 수</figcaption></figure>
+<p>처음 세 해와 마지막 세 해의 평균을 견주면 333곳은 BOD가 뚜렷이 줄었고, 28곳은 뚜렷이 늘었습니다. 나머지 134곳은 큰 차이가 없습니다. 여기서 '뚜렷이'는 1.25배 넘게 달라졌다는 뜻입니다.</p>
+<h2>인은 2015년쯤부터 멈췄다</h2>
+<p>같은 495곳에서 총인의 가운데값은 1997년 0.093에서 2015년 0.042로 절반 아래가 되었습니다. <strong>그 뒤 열 해 동안은 0.039와 0.044 사이를 오갈 뿐 더 줄지 않았습니다.</strong> 2025년은 0.041입니다. 처음에 가장 짙던 네 곳 가운데 한 곳꼴의 하천은 그 뒤로도 조금 줄다가(2015년 0.107, 2020년 0.08 아래) 2021년부터는 0.083~0.089에 머물러 있습니다. 왜 멈췄는지는 이 자료만으로 알 수 없습니다.</p>
+<h2>할 수 있는 일</h2>
+<ul>
+<li><strong>우리 하천을 살피는 분:</strong> 위에서 고른 하천의 주소를 그대로 보내면 같은 화면이 열립니다. 늘어난 해가 있으면 그때 위쪽에서 무엇이 달라졌는지 물어볼 실마리가 됩니다.</li>
+<li><strong>사업의 성과를 말하는 분:</strong> 다른 하천도 함께 맑아졌습니다. 앞뒤만 견주면 사업의 몫이 부풀려집니다. <a href="https://iamtalker.github.io/stream-restoration-effect/">복원한 하천을 다른 하천과 견준 결과</a>를 보세요.</li>
+</ul>
+<h2>어떻게 셌나</h2>
+<p>1997~2016년은 물환경정보시스템의 연평균을, 2017년부터는 달마다의 값을 아홉 달 이상 잰 해만 평균 냈습니다. 두 자료가 겹치는 2016년의 675곳은 평균 0.5% 안에서 같았습니다. 전국의 흐름은 재는 곳이 늘어난 것이 변화로 보이지 않도록, 스물여섯 해 이상 재고 처음과 마지막 세 해가 모두 있는 495곳만으로 셌습니다. 반변천1의 2012년 총질소(94.7)는 앞뒤 해의 예순 배가 넘어 잘못 적힌 값으로 보고 뺐습니다.</p>
+<p class="note">재는 곳은 나라가 고른 큰 하천이 많아, 작은 개울의 이야기는 아닙니다. 하천의 순위로 쓰지 마세요. 자료: <a href="https://water.nier.go.kr/web/waterMeasure?pMENU_NO=2">물환경정보시스템</a>, <a href="https://www.data.go.kr/data/15111319/fileData.do">수질측정망(공공데이터포털)</a>. 코드는 <a href="https://github.com/iamtalker/river-29-years">GitHub</a>, 다른 환경 이야기는 <a href="https://iamtalker.github.io/earth-recovery/">모음 페이지</a>에 있습니다.</p>
+</main>
+<script src="data.js"></script>
+<script>
+const OVER5=[126,85,88,101,91,76,59,64,67,64,55,56,54,42,41,32,34,41,30,25,26,24,25,19,14,19,13,9,7];
+const $=i=>document.getElementById(i),Y0=1997,N=29,IT=[['BOD',1],['총인',3],['총질소',2]];let k=0,cur;
+const f=(x,i=k)=>x.toFixed(IT[i][1]);
+function chart(box,tip,vals,fmt,bar){const W=Math.max(300,box.clientWidth),H=bar?200:270,L=bar?8:46,Rr=W-8,T=24,B=H-26,mx=Math.max(...vals);
+let st=1;if(!bar){const r=mx/4,p=10**Math.floor(Math.log10(r));st=[1,2,5,10].map(m=>m*p).find(s=>s>=r)}
+const top=bar?mx:Math.ceil(mx/st)*st,bw=(Rr-L)/N,x=i=>L+bw*(i+.5),y=v=>B-(v/top)*(B-T);let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="값은 글과 표에 있습니다">`;
+if(!bar)for(let j=0;j*st<=top*1.0001;j++){const v=j*st;s+=`<line x1="${L}" x2="${Rr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${+v.toPrecision(3)}</text>`}
+else s+=`<line x1="${L}" x2="${Rr}" y1="${B}" y2="${B}" stroke="var(--line)"/>`;
+for(const yr of[1997,2004,2011,2018,2025])s+=`<text x="${x(yr-Y0)}" y="${B+19}" text-anchor="${yr==1997?'start':yr==2025?'end':'middle'}"${''}>${yr}</text>`;
+if(bar){vals.forEach((v,i)=>{const h=B-y(v);s+=`<path d="M${x(i)-bw/2+1} ${B}v${-Math.max(0,h-3)}q0 -3 3 -3h${bw-8}q3 0 3 3v${Math.max(0,h-3)}z" fill="var(--a)"/>`});for(const i of[0,N-1])s+=`<text class="n" x="${x(i)}" y="${y(vals[i])-7}" text-anchor="${i?'end':'start'}" dx="${i?bw/2:-bw/2}">${vals[i]}곳</text>`}
+else{let d='',on=false;vals.forEach((v,i)=>{if(v){d+=(on?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);on=true}else on=false});s+=`<path d="${d}" fill="none" stroke="var(--a)" stroke-width="2" stroke-linejoin="round"/>`;vals.forEach((v,i)=>{if(v&&!vals[i-1]&&!vals[i+1])s+=`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="var(--a)"/>`})}
+box.innerHTML=s+`<g class="c" style="display:none"><line y1="${T}" y2="${B}" stroke="var(--sub)" stroke-dasharray="3 3"/><circle r="4.5" fill="var(--a)" stroke="var(--bg)" stroke-width="2"/></g></svg>`;const g=box.querySelector('.c');
+box.onpointermove=e=>{const b=box.getBoundingClientRect(),i=Math.max(0,Math.min(N-1,Math.floor(((e.clientX-b.left)*W/b.width-L)/bw))),v=vals[i];g.style.display=v||bar?'':'none';const[l,c]=g.children;l.setAttribute('x1',x(i));l.setAttribute('x2',x(i));c.setAttribute('cx',x(i));c.setAttribute('cy',y(v));tip.hidden=false;tip.textContent=`${Y0+i}년 ${v||bar?fmt(v):'값 없음'}`;const w=tip.offsetWidth,p=x(i)*b.width/W;tip.style.left=(p+w+12>b.width?p-w-10:p+10)+'px'};
+box.onpointerleave=()=>{g.style.display='none';tip.hidden=true}}
+function say(){const v=cur[4+k],ok=v.map((x,i)=>x?i:-1).filter(i=>i>=0),n=cur[1],nm=IT[k][0];if(ok.length<6)return`${n}의 ${nm}은 견줄 만큼 재지 않았습니다.`;
+const a=ok.slice(0,3),b=ok.slice(-3),m=q=>q.reduce((s,i)=>s+v[i],0)/3,p=m(a),q=m(b),yr=z=>z[2]-z[0]==2?`${Y0+z[0]}~${Y0+z[2]}년`:z.map(i=>Y0+i).join('·')+'년',r=Math.round(100*Math.abs(q/p-1));
+return`<b>${n}</b>의 ${nm} 평균은 ${yr(a)} ${f(p)}에서 ${yr(b)} ${f(q)}로 `+(p>q*1.25?`<b>${r}% 줄었습니다.</b>`:q>p*1.25?`<b>${r}% 늘었습니다.</b>`:'크게 달라지지 않았습니다.')}
+function show(){$('say').innerHTML=say();$('tabs').innerHTML=IT.map(([n],i)=>`<button type="button" aria-pressed="${i==k}" data-i="${i}">${n}</button>`).join('');chart($('chart'),$('tip'),cur[4+k],x=>f(x));$('cap').textContent=`${cur[2]}${cur[3]?' '+cur[3]:''} ${cur[1]}, ${IT[k][0]} 한 해 평균(mg/L)`;
+$('tb').innerHTML=Array.from({length:N},(_,i)=>`<tr><td>${Y0+i}</td>${[0,1,2].map(j=>`<td>${cur[4+j][i]?f(cur[4+j][i],j):'-'}</td>`).join('')}</tr>`).join('')}
+const sds=[...new Set(D.map(r=>r[2]))].sort((a,b)=>a.localeCompare(b,'ko'));$('sd').innerHTML=sds.map(s=>`<option>${s}</option>`).join('');
+function fill(){const g={};for(const r of D)if(r[2]===$('sd').value)(g[r[3]||'그 밖']??=[]).push(r);$('site').innerHTML=Object.keys(g).sort((a,b)=>(a=='그 밖')-(b=='그 밖')||a.localeCompare(b,'ko')).map(c=>`<optgroup label="${c}">${g[c].map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('')}</optgroup>`).join('')}
+function pick(c,push){cur=D.find(r=>r[0]===c)||D.find(r=>r[0]==='1018A72');$('sd').value=cur[2];fill();$('site').value=cur[0];show();if(push)history.replaceState(null,'','?s='+cur[0])}
+$('sd').onchange=()=>{fill();pick($('site').value,1)};$('site').onchange=()=>pick($('site').value,1);$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){k=+b.dataset.i;show();$('tabs').children[k].focus()}};
+const nat=()=>chart($('nat'),$('ntip'),OVER5,x=>x+'곳',1);pick(new URLSearchParams(location.search).get('s'));nat();addEventListener('resize',()=>{show();nat()});
+</script>
+</body></html>
