@@ -20,6 +20,12 @@ class T(unittest.TestCase):
         for t in (PAGE, READ):
             self.assertIn(f'하천 {len(D)}곳', t)
 
+    def test_nakdong(self):
+        up = [x[0] for x in S['bod']['up_sites']]
+        for n in ('상주2', '상주3', '산곡', '강정'): self.assertIn(n, up); self.assertIn(n, PAGE)
+        for r in D:
+            if r[1] in ('상주2', '상주3', '산곡') and r[2] == '경북': self.assertGreater(min(r[4][16:19]), 1.4 * st.mean(r[4][8:13]))  # 2013~2015년이 2005~2009년보다 모두 높다
+
     def test_bod(self):
         p = panel(0); over = lambda c: [sum(r[i] > c for r in p) for i in range(29)]
         self.assertEqual(len(p), 495); self.assertEqual(over(5), json.loads(re.search(r'const OVER5=(\[.*?\]);', PAGE)[1]))
